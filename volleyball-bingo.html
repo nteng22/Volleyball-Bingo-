@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volleyball Bingo Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --court-blue: #0a1628;
+    --net-gold: #f5c842;
+    --spike-orange: #ff5e1a;
+    --white: #ffffff;
+    --card-bg: #ffffff;
+    --cell-hover: #fff8e7;
+    --line-color: #e2d5b0;
+    --shadow: 0 8px 32px rgba(10,22,40,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--court-blue);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(245,200,66,0.07) 59px, rgba(245,200,66,0.07) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(245,200,66,0.07) 59px, rgba(245,200,66,0.07) 60px);
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    letter-spacing: 0.08em;
+    color: var(--net-gold);
+    text-shadow: 4px 4px 0px var(--spike-orange), 8px 8px 0px rgba(255,94,26,0.2);
+    line-height: 1;
+  }
+
+  header p {
+    color: rgba(255,255,255,0.5);
+    font-size: 1rem;
+    margin-top: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .bingo-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow), 0 0 0 3px var(--net-gold);
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .card-header {
+    background: var(--court-blue);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 3px solid var(--net-gold);
+  }
+
+  .card-header span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+    padding: 10px 0 8px;
+    color: var(--net-gold);
+    border-right: 2px solid rgba(245,200,66,0.2);
+  }
+
+  .card-header span:last-child { border-right: none; }
+
+  .card-number {
+    background: var(--spike-orange);
+    text-align: center;
+    padding: 7px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    color: white;
+  }
+
+  .bingo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-left: 2px solid var(--line-color);
+    border-top: 2px solid var(--line-color);
+  }
+
+  .bingo-cell {
+    border-right: 2px solid var(--line-color);
+    border-bottom: 2px solid var(--line-color);
+    padding: 12px 10px;
+    min-height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #1a1a2e;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    position: relative;
+    user-select: none;
+  }
+
+  .bingo-cell:hover {
+    background: var(--cell-hover);
+  }
+
+  .bingo-cell.marked {
+    background: var(--court-blue);
+    color: var(--net-gold);
+    font-weight: 700;
+  }
+
+  .bingo-cell.marked::after {
+    content: '✓';
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    font-size: 0.65rem;
+    color: var(--spike-orange);
+  }
+
+  /* Name claim section */
+  .name-claim {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f9f5e8;
+    border-top: 2px solid var(--line-color);
+  }
+
+  .name-claim label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--court-blue);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .name-input {
+    flex: 1;
+    border: 2px solid var(--line-color);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--court-blue);
+    background: white;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .name-input:focus {
+    border-color: var(--spike-orange);
+  }
+
+  .name-input::placeholder {
+    font-weight: 400;
+    color: #bbb;
+  }
+
+  .name-input.claimed {
+    border-color: var(--net-gold);
+    background: var(--court-blue);
+    color: var(--net-gold);
+    font-weight: 700;
+  }
+
+  .claim-btn {
+    padding: 6px 14px;
+    background: var(--spike-orange);
+    color: white;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s, transform 0.1s;
+  }
+
+  .claim-btn:hover { background: #e04d10; transform: scale(1.04); }
+  .claim-btn.unclaim { background: #aaa; }
+  .claim-btn.unclaim:hover { background: #888; }
+
+  @media print {
+    body { background: white; padding: 10px; }
+    .cards-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .bingo-cell:hover { background: none; }
+    header p { display: none; }
+  }
+
+  @media (max-width: 500px) {
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+
+  .print-btn {
+    display: block;
+    margin: 0 auto 40px;
+    padding: 14px 36px;
+    background: var(--net-gold);
+    color: var(--court-blue);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 0.15em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    box-shadow: 0 4px 16px rgba(245,200,66,0.3);
+  }
+
+  .print-btn:hover {
+    background: #ffd84a;
+    transform: translateY(-2px);
+  }
+
+  .volleyball-icon {
+    display: inline-block;
+    font-size: 1.4em;
+    vertical-align: middle;
+    margin: 0 8px;
+    animation: spin 6s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Volleyball <span class="volleyball-icon">🏐</span> Bingo</h1>
+  <p>Click cells to mark them &bull; 7 unique cards &bull; Click print to print all</p>
+</header>
+
+<button class="print-btn" onclick="window.print()">🖨 Print All Cards</button>
+
+<div class="cards-grid" id="cardsContainer"></div>
+
+<script>
+const prompts = [
+  "Use your head to \"attack\" a ball",
+  "Pancake a ball",
+  "Flapjack a ball",
+  "Block the view of the opponent using a starfish jump",
+  "Score a point with your less dominant hand",
+  "Serve a ball under the net",
+  "Serve a ball that lands right on the line",
+  "Serve a trickle ace (hits the net tape and trickles over)",
+  "Libero hits a kill",
+  "Kill block (straight down)",
+  "Use the block as a tool",
+  "Kill a shoot set",
+  "Overpass kill",
+  "A kill with a free ball",
+  "A dramatic dolphin dive",
+  "Saving a ball using the chicken wing or gator"
+];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const container = document.getElementById('cardsContainer');
+const BINGO_LETTERS = ['B', 'I', 'N', 'G'];
+
+for (let c = 1; c <= 7; c++) {
+  const shuffled = shuffle(prompts);
+
+  const card = document.createElement('div');
+  card.className = 'bingo-card';
+
+  // Card number label
+  const cardNum = document.createElement('div');
+  cardNum.className = 'card-number';
+  cardNum.textContent = `Card ${c} of 7`;
+  card.appendChild(cardNum);
+
+  // BING header (4 letters for 4 columns)
+  const header = document.createElement('div');
+  header.className = 'card-header';
+  BINGO_LETTERS.forEach(l => {
+    const s = document.createElement('span');
+    s.textContent = l;
+    header.appendChild(s);
+  });
+  card.appendChild(header);
+
+  // 4x4 grid
+  const grid = document.createElement('div');
+  grid.className = 'bingo-grid';
+
+  shuffled.forEach((prompt, idx) => {
+    const cell = document.createElement('div');
+    cell.className = 'bingo-cell';
+    cell.textContent = prompt;
+    cell.addEventListener('click', () => cell.classList.toggle('marked'));
+    grid.appendChild(cell);
+  });
+
+  card.appendChild(grid);
+
+  // Name claim section
+  const nameClaim = document.createElement('div');
+  nameClaim.className = 'name-claim';
+
+  const label = document.createElement('label');
+  label.textContent = '✏ Player:';
+
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'name-input';
+  input.placeholder = 'Enter your name to claim…';
+  input.maxLength = 30;
+
+  const btn = document.createElement('button');
+  btn.className = 'claim-btn';
+  btn.textContent = 'Claim';
+
+  function claimCard() {
+    const name = input.value.trim();
+    if (!name) { input.focus(); return; }
+    input.readOnly = true;
+    input.classList.add('claimed');
+    btn.textContent = 'Unclaim';
+    btn.classList.add('unclaim');
+    cardNum.textContent = `Card ${c} of 7 — ${name}`;
+  }
+
+  function unclaimCard() {
+    input.readOnly = false;
+    input.classList.remove('claimed');
+    btn.textContent = 'Claim';
+    btn.classList.remove('unclaim');
+    cardNum.textContent = `Card ${c} of 7`;
+  }
+
+  btn.addEventListener('click', () => {
+    btn.classList.contains('unclaim') ? unclaimCard() : claimCard();
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') claimCard();
+  });
+
+  nameClaim.appendChild(label);
+  nameClaim.appendChild(input);
+  nameClaim.appendChild(btn);
+  card.appendChild(nameClaim);
+
+  container.appendChild(card);
+}
+</script>
+</body>
+</html>
